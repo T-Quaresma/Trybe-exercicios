@@ -1,0 +1,27 @@
+{
+  "USD": {
+    "compra": 5.21,
+    "venda": 5.34,
+    "referencia": 5.27
+  },
+  "EUR": {
+    "compra": 5.65,
+    "venda": 5.78,
+    "referencia": 5.71
+  },
+  "GBP": {
+    "compra": 6.42,
+    "venda": 6.55,
+    "referencia": 6.48
+  },
+  "JPY": {
+    "compra": 0.034,
+    "venda": 0.036,
+    "referencia": 0.035
+  },
+  "ARS": {
+    "compra": 0.015,
+    "venda": 0.018,
+    "referencia": 0.016
+  }
+}
