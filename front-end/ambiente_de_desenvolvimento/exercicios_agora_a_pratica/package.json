@@ -1,0 +1,18 @@
+{
+  "dependencies": {
+    "@trybe/eslint-config-frontend": "^1.11.4",
+    "validator": "^13.15.15",
+    "vite": "^7.0.6"
+  },
+  "name": "exercicios_agora_a_pratica",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "vite --open"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": ""
+}
