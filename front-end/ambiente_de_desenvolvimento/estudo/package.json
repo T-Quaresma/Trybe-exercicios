@@ -1,0 +1,23 @@
+{
+  "name": "gerador-de-senhas",
+  "version": "1.0.0",
+  "description": "melhor gerador de senhas de todos os tempos",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite --open",
+    "lint": "eslint ./src"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "clipboard-copy": "^4.0.1",
+    "nanoid": "^5.1.5",
+    "vite": "^7.0.6"
+  },
+  "type": "module",
+  "devDependencies": {
+    "@eslint/js": "^9.32.0",
+    "eslint": "^9.32.0",
+    "globals": "^16.3.0"
+  }
+}
