@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="./src/style.css">
+  <script type="module" src="./src/main.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>WeatherSearch</header>
+    <form id="searchForm">
+      <input type="text" id="cityInput" placeholder="City Name">
+      <button type="submit" id="searchBtn">Search</button>
+    </form>
+    <section id="campo-de-info">
+      <div id="cidades-selecionadas">
+        <ul id="sugestoes-de-cidade"></ul>
+      </div>
+      <div id="informação-do-tempo">
+        <p id="loading" style="display: none;">Loading...</p>
+        <h2 id="w-city"></h2>
+        <p id="w-temp"></p>
+        <p id="w-desc"></p>
+        <p id="w-humidity"></p>
+        <p id="w-wind"></p>
+        <p id="error"></p>
+      </div>
+      <div id="resultado-de-previsao"></div>
+    </section>
+  </main>
+  <div id="custom-alert" style="display: none;">
+    <div class="alert-box">
+      <span class="alert-icon">✖️</span>
+      <h2>Ops...</h2>
+      <p>Non-existent city</p>
+      <button id="close_btn" type="button">OK</button>
+    </div>
+  </div>
+</body>
+</html>

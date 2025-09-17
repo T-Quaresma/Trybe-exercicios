@@ -1,0 +1,213 @@
+body {
+    background-color: rgb(39, 39, 39);
+    
+}
+
+header {
+  padding-top: 4rem;
+  display: flex;
+  justify-content: center;
+  font-family: 'Fira Code', monospace;
+  color: azure;
+  font-size: 30px;
+}
+
+#campo-de-info {
+background-color: rgba(229, 229, 229, 0.08); /* cor clara e translúcida */
+  color: white;
+  padding: 2.5rem;
+  border-radius: 12px;
+  margin-top: 2rem;
+  min-height: 220px; /* altura maior para simular o espaço */
+  box-shadow: 0 2px 16px rgba(0,0,0,0.15);
+  width: 100%;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#searchForm {
+    display: flex;
+  justify-content: center;  /* alinha filhos (input + button) no meio */
+  align-items: center;      /* alinha verticalmente */
+  gap: 2px;
+  flex-wrap: wrap;
+}
+
+#searchForm input {
+     flex: 0 0 130px; /* Não cresce, não encolhe, exatamente 130px */
+  max-width: 130px;
+  background-color: rgb(66, 66, 66);
+  color: rgb(255, 255, 255);
+  border: none;
+  padding: 0.5em 1rem;
+  border-radius: 5px;
+  box-sizing: border-box;
+  font-weight: bold;
+  height: 35px;
+  font-size: 12px;
+  font-family: 'Fira Code', monospace;
+    padding-top: 0.2em;    /* diminui o espaço acima do texto */
+  padding-bottom: 0.1em; /* diminui o espaço abaixo do texto */
+  height: 35px;
+  line-height: 1.1;      /* deixa o texto mais "alto" dentro do botão */
+}
+
+#searchForm button {
+    flex: 0 0 130px; /* Não cresce, não encolhe, exatamente 130px */
+  max-width: 130px;
+  background-color: rgb(47, 241, 255);
+  color: black;
+  border: none;
+  padding: 0.5em 1rem;
+  border-radius: 5px;
+  box-sizing: border-box;
+  font-weight: bold;
+  height: 35px;
+  font-size: 17px;
+  font-family: 'Fira Code', monospace;
+    padding-top: 0.2em;    /* diminui o espaço acima do texto */
+  padding-bottom: 0.1em; /* diminui o espaço abaixo do texto */
+  height: 35px;
+  line-height: 1.1;      /* deixa o texto mais "alto" dentro do botão */
+}
+
+#custom-alert {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+.alert-box {
+  background: #23232b;
+  color: white;
+  border-radius: 12px;
+  padding: 2rem 2.5rem;
+  text-align: center;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.25);
+  min-width: 220px;
+}
+.alert-icon {
+  font-size: 3rem;
+  color: #ff4c4c;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+#alert-ok {
+  margin-top: 1.5rem;
+  background: #7c6fff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5em 2em;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+/* Caixa principal de informações */
+#campo-de-info {
+  background-color: rgba(229, 229, 229, 0.08);
+  color: white;
+  padding: 2rem;
+  border-radius: 12px;
+  margin-top: 2rem;
+  min-height: 220px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+  width: 100%;
+  max-width: 650px;
+  margin-left: auto;
+  margin-right: auto;
+  font-family: 'Fira Code', monospace;
+}
+
+/* Bloco de informações principais do clima */
+#informação-do-tempo {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+#informação-do-tempo h2 {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+  color: #4de1ff; /* destaque para o nome da cidade */
+}
+
+#informação-do-tempo p {
+  margin: 0.3rem 0;
+  font-size: 1rem;
+  color: #e6e6e6;
+}
+
+/* Mensagem de erro */
+#error {
+  margin-top: 1rem;
+  color: #ff4c4c;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Lista de sugestões */
+#sugestoes-de-cidade {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#sugestoes-de-cidade li {
+  background: rgba(255,255,255,0.05);
+  padding: 0.8rem 1rem;
+  border-radius: 6px;
+  margin-bottom: 0.5rem;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#sugestoes-de-cidade li:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+/* Botão dentro da lista */
+#sugestoes-de-cidade button {
+  background: #4de1ff;
+  color: black;
+  border: none;
+  border-radius: 4px;
+  padding: 0.3em 0.8em;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#sugestoes-de-cidade button:hover {
+  background: #38bcdc;
+}
+
+/* Previsão de 7 dias */
+#resultado-de-previsao {
+  margin-top: 1.5rem;
+}
+
+#resultado-de-previsao > div {
+  background: rgba(255,255,255,0.05);
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+#resultado-de-previsao h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.2rem;
+  color: #4de1ff;
+}
+
+#resultado-de-previsao p {
+  margin: 0.2rem 0;
+  font-size: 0.95rem;
+  color: #ddd;
+}
