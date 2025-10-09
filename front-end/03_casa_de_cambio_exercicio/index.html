@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Casa de Cambio</title>
+  <link rel="stylesheet" href="./src/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code&display=swap" rel="stylesheet">
+  <script src="./src/main.js" defer></script>
+</head>
+<body>
+  <main>
+    <div id="container">
+      <header>Casa de <span class="highlight">Câmbio</span></header>
+      <h1>Digite a moeda:</h1>
+      <section id="botoes">
+        <input type="text" placeholder="USD">  
+        <button>Pesquisar</button>
+      </section>
+      <section>
+        <div id="campo-de-info">
+          <h2></h2>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div id="custom-alert" style="display: none;">
+    <div class="alert-box">
+      <span class="alert-icon">✖️</span>
+      <h2>Ops ...</h2>
+      <p>Moeda não existente!</p>
+      <button id="alert-ok">OK</button>
+    </div>
+  </div>
+</body>
+</html>
