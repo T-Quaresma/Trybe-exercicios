@@ -1,6 +1,7 @@
 import SolarSystem from "./components/SolarSystem"
 import Header from "./components/Header"
 import './App.css'
+import Missions from "./components/Missions"
 
 function App() {
 
@@ -9,6 +10,7 @@ function App() {
     <div>
       <Header />
       <SolarSystem />
+      <Missions />
     </div>
 
   )

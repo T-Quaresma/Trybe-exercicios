@@ -1,8 +1,6 @@
 type planetCardProp = {
-    planetInfo: {
-        name: string,
-        image: string,
-    };
+    planetName: { name: string };
+    planetImage: { image: string };
 };
 
 function PlanetCard({ planetName, planetImage }: planetCardProp) {

@@ -1,16 +1,16 @@
 import Title from "./Title"
-import planets from "../data/planets"
+import planets from "../data/planets";
 import PlanetCard from "./PlanetCard";
 
 function SolarSystem() {
     return (
         <div data-testid="solar-system">
             <Title headline="planetas" />
-            {planets.map((planets) => (
-                <PlanetCard key={planets.id} planetInfo={planets} />
+            {planets.map((planet) => (
+                <PlanetCard key={planet.name} planetName={{ name: planet.name }} planetImage={{ image: planet.image }} />
             ))}
         </div>
     )
 }
 
-export default SolarSystem;
+export default SolarSystem; 
