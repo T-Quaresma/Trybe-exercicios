@@ -3,15 +3,32 @@ type ListSelectorProps = {
     onChangeToRead: () => void;
     onChangeToReading: () => void;
     onChangeToWish: () => void;
+    onChangeToBook: () => void;
 }
-function ListSelector({ onChangeToFavorites, onChangeToRead, onChangeToReading, onChangeToWish }: ListSelectorProps) {
+function ListSelector({ onChangeToFavorites, onChangeToRead, onChangeToReading, onChangeToWish, onChangeToBook }: ListSelectorProps) {
     return (
-        <div>
-            <button onClick={onChangeToFavorites}>Favorites</button>
-            <button onClick={onChangeToRead}>Completed</button>
-            <button onClick={onChangeToReading}>Reading</button>
-            <button onClick={onChangeToWish}>WishList</button>
-        </div>
+        <>
+            <button onClick={onChangeToFavorites}>
+                <span className="icon">❤️</span>
+                <span className="label">Favorites</span>
+            </button>
+            <button onClick={onChangeToRead}>
+                <span className="icon">✅</span>
+                <span className="label">Completed</span>
+            </button>
+            <button onClick={onChangeToReading}>
+                <span className="icon">📖</span>
+                <span className="label">Reading</span>
+            </button>
+            <button onClick={onChangeToWish}>
+                <span className="icon">⭐</span>
+                <span className="label">WishList</span>
+            </button>
+            <button onClick={onChangeToBook}>
+                <span className="icon">📚</span>
+                <span className="label">Book</span>
+            </button>
+        </>
     )
 }
 

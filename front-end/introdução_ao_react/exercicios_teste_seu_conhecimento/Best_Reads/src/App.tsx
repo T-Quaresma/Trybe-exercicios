@@ -3,8 +3,6 @@ import { useState } from 'react'
 import { books } from './data'
 import Header from './components/Header';
 import Book from './components/Book';
-import Buttons from './components/Buttons';
-import ListSelector from './components/ListSelector';
 import BookList from './components/BookList';
 import type { BookProps } from './types/BookTypes';
 function App() {
@@ -53,7 +51,7 @@ function App() {
   // botão de adicionar a lista de desejo
   function handleAddToWishOnCLick() {
     if (!isWish) {
-      setWishList([...wishList, currentBook])
+      setWishList([...wishList, currentBook]);
     }
   }
   // botão de adicionar a lista de favoritos
@@ -66,11 +64,15 @@ function App() {
   function handleAddToReadingOnClick() {
     if (!isReading) {
       setReadingList([...readingList, currentBook])
+      setDoneReadingList(doneReadingList.filter(book => book.title !== currentBook.title));
     }
   }
   // botão de adicionar os lidos
   function handleAddToDoneReadingOnCLick() {
-    setDoneReadingList([...doneReadingList, currentBook])
+    if (!isDone) {
+      setDoneReadingList([...doneReadingList, currentBook])
+      setReadingList(readingList.filter(book => book.title !== currentBook.title))
+    }
   }
 
   //Exibição de listas secundarias
@@ -91,36 +93,74 @@ function App() {
   function handleDisplayReading() {
     setActiveList(2)
   }
+  //botão para exibir o livro em destaque da lista original
+  function handleDisplayBook() {
+    setActiveList(-1)
+  }
+
+  // botão para ao clicar em um livro da lista ele mostar o livro na pagina de Book
+
+  function handleSelectBook(book: BookProps) {
+    const index = books.findIndex(b => b.title === book.title);
+    if (index !== -1) {
+      setCurrentIndex(index);
+      setActiveList(-1);
+    }
+  }
+
+  // botao para remover da lista
+  function handleRemoveFromList(title: string) {
+    if (activeList === 0) {
+      setWishList(wishList.filter(book => book.title !== title));
+    } else if (activeList === 1) {
+      setfavoriteList(favoriteList.filter(book => book.title !== title));
+    } else if (activeList === 2) {
+      setReadingList(readingList.filter(book => book.title !== title));
+    } else if (activeList === 3) {
+      setDoneReadingList(doneReadingList.filter(book => book.title !== title));
+    }
+  }
+
+  let pageTitle = '';
+
+  if (activeList === -1) pageTitle = 'Book';
+  else if (activeList === 0) pageTitle = 'WishList';
+  else if (activeList === 1) pageTitle = 'Favorites';
+  else if (activeList === 2) pageTitle = 'Reading';
+  else if (activeList === 3) pageTitle = 'Completed';
+
 
   return (
     <>
-      <Header />
-      <Book
-        wishClass={isWish}
-        bookInfo={currentBook}
-        favoriteClass={isFavorite}
-        readingClass={isReading}
-        doneReadingClass={isDone}
-      />
-      <Buttons
-        onNext={handleNextClick}
-        onPrevious={handlePreviousClick}
-        onAddToWish={handleAddToWishOnCLick}
-        onAddToFavorites={handleAddToFavoritesOnCLick}
-        onAddToReading={handleAddToReadingOnClick}
-        onAddToDoneReading={handleAddToDoneReadingOnCLick}
-      />
-      {activeList === 0 && <BookList title='WishList' books={wishList} />}
-      {activeList === 1 && <BookList title='Favorites' books={favoriteList} />}
-      {activeList === 2 && <BookList title='Reading' books={readingList} />}
-      {activeList === 3 && <BookList title='Completed' books={doneReadingList} />}
-
-      <ListSelector
+      <Header
+        title={pageTitle}
         onChangeToFavorites={handleDisplayFavorites}
         onChangeToRead={handleDisplayRead}
         onChangeToReading={handleDisplayReading}
         onChangeToWish={handleDisplayWishList}
+        onChangeToBook={handleDisplayBook}
       />
+      <main className="main">
+        {activeList === -1 && (
+          <Book
+            wishClass={isWish}
+            bookInfo={currentBook}
+            favoriteClass={isFavorite}
+            readingClass={isReading}
+            doneReadingClass={isDone}
+            onNext={handleNextClick}
+            onPrevious={handlePreviousClick}
+            onAddToWish={handleAddToWishOnCLick}
+            onAddToFavorites={handleAddToFavoritesOnCLick}
+            onAddToReading={handleAddToReadingOnClick}
+            onAddToDoneReading={handleAddToDoneReadingOnCLick}
+          />
+        )}
+        {activeList === 0 && <BookList list={wishList} remover={handleRemoveFromList} onSelectBook={handleSelectBook} />}
+        {activeList === 1 && <BookList list={favoriteList} remover={handleRemoveFromList} onSelectBook={handleSelectBook} />}
+        {activeList === 2 && <BookList list={readingList} remover={handleRemoveFromList} onSelectBook={handleSelectBook} />}
+        {activeList === 3 && <BookList list={doneReadingList} remover={handleRemoveFromList} onSelectBook={handleSelectBook} />}
+      </main>
     </>
   )
 }

@@ -3,4 +3,5 @@ export type BookProps = {
     author: string;
     genre: string;
     year: number;
+    image: string;
 }

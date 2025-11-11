@@ -1,0 +1,377 @@
+/* ===== RESET BÁSICO ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Courier New", monospace;
+}
+
+html,
+body #root {
+    background-color: #1f2933;
+    color: #f5f5f5;
+    overflow-x: hidden;
+    width: 100%;
+
+    /* cria uma folga para o header não colar no topo */
+}
+
+/* ===== HEADER ===== */
+.header {
+    background-color: #1f2834;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 1px;
+
+}
+
+/* linha superior do header (título + botões) */
+.header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 100px;
+    padding: 0 5rem;
+    /* afasta das laterais */
+    box-shadow: 0 -6px 6px rgba(0, 0, 0, 0.4);
+    /* sombra abaixo do título */
+    position: relative;
+    z-index: 11;
+}
+
+.brand {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #ffffff;
+    padding: 1rem;
+}
+
+/* área dos botões da barra */
+.list-selector {
+    display: flex;
+    gap: 0.8rem;
+    padding: 0 2rem;
+    /* afasta das laterais */
+}
+
+.list-selector button {
+    background: transparent;
+    margin-right: 1rem;
+    color: #cfe1ff;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.list-selector button:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-3px);
+}
+
+.list-selector .icon {
+    font-size: 1.8rem;
+    line-height: 1;
+    margin-bottom: 0.3rem;
+}
+
+.list-selector .label {
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+}
+
+/* ===== TÍTULO DA PÁGINA (abaixo do header) ===== */
+.page-title {
+    background: #273341;
+    text-align: center;
+    padding: 1rem;
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    /* sombra abaixo do título */
+    position: relative;
+    z-index: 9;
+}
+
+/* ========================================= */
+/* ===== MAIN CONTAINER ===== */
+.main {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 160px);
+    /* altura total visível menos o header */
+    padding: 0;
+    margin: 0;
+    background-color: #1f2933;
+}
+
+/* ========================================= */
+
+/* ========== BOOK PAGE ==================== */
+
+
+/* ===== CONTAINER DO LIVRO ===== */
+.book-container {
+    display: grid;
+    justify-content: space-between;
+    align-items: stretch;
+    grid-template-columns: 40% 60%;
+    width: 100%;
+    gap: 0;
+    /* se quiser os blocos encostados */
+    padding: 0;
+    flex: 1;
+    align-items: stretch;
+}
+
+/* ===== BLOCO ESQUERDO (40%) ===== */
+.book-left {
+    flex: 0 0 40%;
+    background-color: #202c3a;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+}
+
+/* garante que a imagem se ajuste corretamente */
+.book-cover img {
+    width: 100%;
+    max-width: 230px;
+    /* tamanho máximo ideal */
+    height: auto;
+    display: block;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 2px solid #2d3748;
+    margin-bottom: 0.5rem;
+}
+
+
+/* ===== BLOCO DIREITO (60%) ===== */
+.book-right {
+    flex: 0 0 60%;
+    background-color: #2b3a4a;
+    padding: 1.5rem 2rem;
+    height: 100%;
+}
+
+.book-right ul {
+    list-style: none;
+    margin-top: 1.5rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* linha divisória acima dos detalhes */
+.book-right ul {
+    list-style: none;
+    margin-top: 1.5rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* container dos detalhes */
+.book-details {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    /* 🔹 centraliza horizontalmente */
+    gap: 0.8rem;
+    margin-top: 1rem;
+    text-align: center;
+    /* 🔹 garante alinhamento bonito */
+}
+
+/* cada box individual */
+.book-details li {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.95rem;
+    color: #e6edf5;
+    min-width: 120px;
+    /* 🔹 garante largura mínima uniforme */
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+/* efeito de destaque sutil ao passar o mouse */
+.book-details li:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-2px);
+}
+
+/* deixa o nome da categoria em destaque */
+.book-details strong {
+    color: #a5c3ff;
+    margin-right: 4px;
+}
+
+
+.book-synopsis-title {
+    text-align: center;
+    padding: 1rem;
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+}
+
+.book-synopsis {
+    text-align: center;
+    padding: 1rem;
+}
+
+.book-icons-row {
+    display: flex;
+    /* organiza os botões lado a lado */
+    justify-content: center;
+    /* centraliza horizontalmente */
+    align-items: center;
+    /* espaçamento entre os botões */
+    background: transparent;
+    /* fundo do container */
+}
+
+.icon-btn {
+    cursor: pointer;
+    border: none;
+    color: #fff;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+    background: transparent;
+    padding: 0;
+    line-height: 1;
+    margin: 0 0.5rem;
+}
+
+.book-icons-row button:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-3px);
+}
+
+.book-nav {
+    background: transparent;
+    display: flex;
+    justify-content: center;
+    padding: 0.5rem;
+
+}
+
+.nav-btn {
+    background: #151c24;
+    border-radius: 0.1rem;
+    margin-right: 0.2rem;
+    width: 100px;
+    height: 28px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 0.95rem;
+    color: #f5f5f5;
+    border: 1px solid #4a5568;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+/* ========================================= */
+
+/* ============= LIST PAGES ================ */
+
+
+.list-page {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    background-color: #1f2933;
+    padding: 2rem 0;
+    color: #f5f5f5;
+    width: 100%;
+}
+
+.book-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    /* cria colunas dinâmicas */
+    gap: 2rem;
+    width: 100%;
+    padding: 2rem 4rem;
+    list-style: none;
+    justify-items: center;
+    /* centraliza cada card */
+}
+
+.book-list li {
+    background-color: #202c3a;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 1rem;
+    width: 250px;
+    min-height: 380px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.book-list li:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.book-list img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 0.8rem;
+}
+
+.book-list .info {
+    text-align: center;
+    width: 100%;
+
+}
+
+.book-list .info p {
+    margin: 0.3rem 0;
+    font-size: 1rem;
+    color: #e6edf5;
+}
+
+.book-list .info strong {
+    color: #a5c3ff;
+    font-weight: 600;
+}
+
+.book-list button {
+    background: #151c24;
+    border-radius: 0.1rem;
+    width: 50px;
+    height: 28px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 0.95rem;
+    color: #f5f5f5;
+    border: 1px solid #4a5568;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.book-list button:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* ========================================= */
